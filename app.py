@@ -138,7 +138,7 @@ if st.session_state["gallery_unlocked"]:
 
         saved_photos.sort(
             key=lambda item: item.get("created_at", ""),
-            reverse=True
+            reverse=True)
          if saved_photos:
              for index, photo in enumerate(saved_photos, start=1):
                   signed_url, options = cloudinary.utils.cloudinary_url(
