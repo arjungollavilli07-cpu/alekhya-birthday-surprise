@@ -183,21 +183,24 @@ else:
 
 
 # --------------------------------------------------
-# AUDIO
+# PERMANENT SONG FROM GITHUB
 # --------------------------------------------------
 
-audio_html = ""
+audio_path = "final.mp3"
 
-if audio:
-    b64 = base64.b64encode(audio.getvalue()).decode()
-    audio_html = (
-        f'<audio controls src="data:{audio.type or "audio/mpeg"};base64,{b64}"></audio>'
-    )
-else:
-    audio_html = (
-        '<p class="note">Add your chosen song using the audio uploader above.</p>'
-    )
+try:
+    with open(audio_path, "rb") as song_file:
+        b64 = base64.b64encode(song_file.read()).decode("utf-8")
 
+    audio_html = f'''
+        <audio controls style="width:100%;">
+            <source src="data:audio/mpeg;base64,{b64}" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+    '''
+
+except FileNotFoundError:
+    audio_html = '<p class="note">Song file not found. Please check GitHub.</p>'
 
 # --------------------------------------------------
 # ORIGINAL BIRTHDAY WEBSITE DESIGN
