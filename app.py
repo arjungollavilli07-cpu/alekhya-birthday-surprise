@@ -181,23 +181,6 @@ else:
         '</div>'
     )
 
-    except Exception as e:
-        photo_html = (
-            '<div class="empty">'
-            'Unable to load photos right now. Please refresh and try again.'
-            '</div>'
-        )
-        st.error("Could not load the Cloudinary gallery.")
-        st.caption(str(e))
-
-else:
-    photo_html = (
-        '<div class="empty">'
-        '🔒 This little memory garden is password protected. '
-        'Unlock it above to see the memories. 💗'
-        '</div>'
-    )
-
 
 # --------------------------------------------------
 # PERMANENT SONG FROM GITHUB
