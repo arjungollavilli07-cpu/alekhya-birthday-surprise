@@ -141,8 +141,8 @@ if st.session_state["gallery_unlocked"]:
             reverse=True
         )
 
-        if saved_photos:
-            for photo in saved_photos:
+             if saved_photos:
+                for index, photo in enumerate(saved_photos, start=1):
                 signed_url, options = cloudinary.utils.cloudinary_url(
                     photo["public_id"],
                     resource_type="image",
@@ -157,6 +157,23 @@ if st.session_state["gallery_unlocked"]:
                     '<figcaption>One of my favourite moments ♡</figcaption>'
                     '</figure>'
                 )
+
+                st.image(signed_url, width=150)
+
+                if st.button("Delete this photo 🗑️", key=f"delete_{index}"):
+                    result = cloudinary.uploader.destroy(
+                        photo["public_id"],
+                        resource_type="image",
+                        type="authenticated",
+                        invalidate=True
+                    )
+
+                    if result.get("result") == "ok":
+                        st.success("Photo deleted successfully! 💗")
+                        st.rerun()
+                    else:
+                        st.error("Unable to delete this photo.")
+
         else:
             photo_html = (
                 '<div class="empty">'
