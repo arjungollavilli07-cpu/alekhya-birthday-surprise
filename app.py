@@ -203,11 +203,37 @@ except FileNotFoundError:
     audio_html = '<p class="note">Song file not found. Please check GitHub.</p>'
 
 # --------------------------------------------------
+# AMMU SECRET LETTER - YOUR ORIGINAL MESSAGE
+# --------------------------------------------------
+
+secret_letter_html = r'''
+<div class="secret-letter-text">
+Wishing you a Happiest birthday Madam Garuuu .. I know This Year is Very Special To Youu Because U Got your First Job, First Salary and You Saw your Parents happiness Because of Youu .. I Really wish that Next Yearr inkaa chala success avali nuv anukuna Prathi moment avali ani .. Just Focus on your Thingss then Automatically Thingss will Brings up you Longwayy .. Firstly Sorryy ee Birthday baga cheyalekapothuna last 2 Years atleast i tried myy Best But This Tym Ala Try cheyadaniki kuda avatleduu .. But Disappoint Ayithey cheyanu I will celebrate what you will Expect From me .. Remember, one of your Birthday will be the Biggest birthday in your Lyff .. Chala anthey chala baga chestanu you can't even imagine Alsoo antha baga chestanu aa Birthday.. And mana Kosam matladali antheyy nuv Naku dorikina Bangaram ammayi .. Seriously nenu oka ammayi ki inthala attach ayipothanu ani yepudu anukoleduu .. There is a Quote in Telugu Like " Prema goppadi ayithey maripo adey ammayi goppadi anthey agipo" ani .. Nuv great Andukey nenu ne dagarey agipoyanu .. You are my Last Love and Last Hope .. Maximum nenu express cheyanu But chesteyy ila yekuva ganey matladutanu .. You are the Magic of my Lifee .. Ye Relationship lo ayina godava lu vastayii but mana dantlo godavalu vochina still Holding eachother .. That's is the magic of our lovee .. Nuv adugutavv kada yenduku nenu anthey antha istham ani .. Seriously na Dagara daniki answer ledhuu yemo Alekhya nuv antheyy chala istham chala anthey chala .. nuv happy ga vuntey Naku alaney vundali anipistadi, nuv sad avutey nenu alaneyy vuntaa , Neku baledu anthey nenu suffer avutanuu .. Mayy be Neku chepta kada love and life rendu merge cheyodu ani .. Kani nenu chesesanu andukeyy Naku ipudu love and lyf rendu nuvey ayipoyavu .. Naku ne matter lo naku telisindi Okatey Alekhya- nuv bavundali Andulo nenu vundali danikosam nenu yemina cheyali antheyy .. ee bsc degree chesina abbayi ki telisina love ideyy .. My Love is like a Earth reloves around the sun laga adi change Avvadu like My Love Towards Uhh infinity ♾️ lagaa .. inka mana kosam matladithey ee secret letter kuda saripoduu leyy madam .. Me kosam matladudam .. Nuv chalaa strong bangaram chala anthey chalaaa .. ❤️ .. Nenu na lyf lo chusina strongest women iddaru matramey okati ma amma rendu nuvu .. Seriously sometym anipistundi ala ofc ki vellipothav vochaka naku tym isthav me chelli ki yemina kavali anthey tesukoni velli tinipistavv intlo vallaki Tym isthavv .. Asalu ne laga nenu na valla kaduuu literally you are veryy strongest .. Ayina Pedda kuthuru anthey ne laga vundali telusaaa at the age of 22, You Make Your Parents Proud and You Gave your complete salary to Your parents.. Seriously ee matter nenu chala Proud feel avutanu .. nenu konni suggestions anuko advice anuko yemina anukoo kani ee things matram ee birthday nunchi cheyadaniki try cheyuu ..
+
+Firstlyy, Yekuva yedavaku ammayi pleasee i knoww most of the tyms na valla yedustavuu ipati nunchi ala jargaduu nuv kuda yedavakunda vundadanikey try cheyuu Sareyy naa Don't cryy at Your Lowest Alsoo Just Fight Antheyy .. Second one, I know Neku tym vundatledu but still u have to try atleast 30 mins to focus on career.. Like em cheyali anukuntunav em chestey bavuntadoo ivani okasari alochinchukoni yedi better anipistey danni meda prepare avvu .. Because now you are 23 now soo ipati nunchi try chestey it will better For your Future Okay naa .. Third one, Kopam taginchuko nanna na matter loney kada in Everything, I know compared to past years you changed alot and kopam kuda tagindi .. But aravadam alantivi konchem tagisthey mekey better bp lu rakundaa vuntayii .. Main and important thing, ne health Ammayii - Adi chala important ardham avutundaa .. danni nuv yenta baga chusukuntey adi ninnu antha baga chusukuntadi .. yedina Neku baledu anthey doctor dagara vellu consult avvu aa pain ni yekuva days carry forward cheyaku Health is mandatory Alekhya Gurtu pettuko .. Be Active Every Dayy - Be Happy Every Dayy .. Yepudu Loww ga feel avaku sareyy naaOkavela avutey nenu vunna nekosam so natho vochi share chesukoo i will always there for your Lyftym Validity .. I Hope ee Secret letter nachindi ani anukuntunaa .. nenu intha long rasindi nuv malli malli chaduvukuntav ani .. nenu intha Kastapadi website create chesi ee letters rasedi me kosam ye kada gurtu pettukondi madam Konchem .. so every tym nenu meku available lo vundakapovochu like ofc lo bus lo ala Yepudu low lo vunna bore anipinchinaaa ee letter chadavandii .. It makes your  mood some better .. Once Again Happy Birthday Ammuluuu .. Loveeee uhhh  ~ Miss uhhh Forever .. 🤌😘
+
+~ Arjun :)
+</div>
+'''
+
+
+
+# --------------------------------------------------
 # ORIGINAL BIRTHDAY WEBSITE DESIGN
 # --------------------------------------------------
 
 page = r'''<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
+.secret-letter-text{
+    font-family:'DM Sans',sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    font-style:italic;
+    line-height:2;
+    color:#74334f;
+    white-space:pre-wrap;
+    text-align:left;
+}
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 *{box-sizing:border-box}body{margin:0;background:transparent;color:#66304a;font-family:'DM Sans',sans-serif}.wrap{max-width:800px;margin:auto;padding:8px 8px 35px}
 .hero,.card{background:#ffffffc9;border:1px solid #f6c4d6;border-radius:27px;box-shadow:0 15px 42px #ae486f17;padding:27px 17px;margin:14px 0;text-align:center}
@@ -222,10 +248,27 @@ page = r'''<!doctype html><html><head><meta name="viewport" content="width=devic
 <section class="card"><div class="spark">🎀 💗 🎂 💗 🎀</div><h2>Your day, your magic</h2><p>Dear Ammu, I hope this year brings you soft mornings, loud laughter, beautiful adventures, and every little thing your heart wishes for.</p><div class="grid"><div class="reason"><span>🌷</span>Your kindness</div><div class="reason"><span>✨</span>Your beautiful smile</div><div class="reason"><span>🫶</span>The comfort you bring</div><div class="reason"><span>🌙</span>Our little moments</div></div></section>
 <section class="card"><h2>Our memory garden 📸</h2><p>Little moments, forever treasures.</p><div class="polaroids">__PHOTOS__</div></section>
 <section class="card"><h2>A letter for my Ammu 💌</h2><p>Tap the envelope to open your letter.</p><div id="env" class="envelope" onclick="openLetter()"><div class="seal">♡</div></div><button class="btn alt" onclick="openLetter()">Open my letter</button><div id="letter" class="letter hidden">My dearest Ammu,<br><br>If I could wrap a feeling into a gift, it would be the happiness you bring into my life. I hope you always see how precious you are, how much your smile matters, and how deeply you deserve to be loved.<br><br>May this new chapter be gentle with you and full of dreams coming true. Keep being your wonderful self. I’m grateful for you — today and every day.<br><br><b>Happy Birthday, Alekhya. You are my favourite kind of magic. ♡</b><br><br>With all my love,<br>Your person 💗</div></section>
+<section class="card">
+<h2>A Secret Letter From My Heart 💗</h2>
+<p>Something special, written just for you.</p>
+<button class="btn" onclick="openSecretLetter()">Open My Heart 💗</button>
+<div id="secretLetter" class="letter hidden">
+__SECRET_LETTER__
+</div>
+</section>
 <section class="card"><h2>Make a wish, Ammu 🎂</h2><div id="flames" style="font-size:2rem">🕯️ 🕯️ 🕯️</div><div id="cake" class="cake">🎂</div><p id="cakeText">Close your eyes, make a wish, and tap below to blow out the candles.</p><button class="btn" onclick="blow()">Blow out the candles ✨</button><button class="btn alt" onclick="party()">Celebrate again 🎉</button></section>
 <section class="card"><h2>A song for you 🎵</h2>__AUDIO__</section>
 <section class="final"><div class="spark">💞</div><h2>You are loved, Ammu.</h2><p>Not just on your birthday. Not just on special days. In all the little in-between moments, too.</p>♡ ♡ ♡</section><p style="text-align:center;color:#b16c89">Made with love, just for Alekhya • 21 December 💗</p></main>
 <script>
+function openSecretLetter(){
+    const letter = document.getElementById('secretLetter');
+    letter.classList.remove('hidden');
+    confetti();
+    setTimeout(() => {
+        letter.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 100);
+}
+
 function confetti(){let root=document.getElementById('confetti'),symbols=['💗','🌸','✨','💕','🎀'];for(let i=0;i<38;i++){let s=document.createElement('span');s.className='piece';s.textContent=symbols[Math.floor(Math.random()*symbols.length)];s.style.left=Math.random()*100+'%';s.style.animationDelay=Math.random()+'s';root.appendChild(s);setTimeout(()=>s.remove(),4500)}}
 function welcome(){document.getElementById('welcomeText').classList.remove('hidden');confetti()}
 function openLetter(){document.getElementById('env').classList.add('open');document.getElementById('letter').classList.remove('hidden');confetti()}
@@ -233,10 +276,12 @@ function blow(){document.getElementById('flames').classList.add('hidden');docume
 function party(){document.getElementById('flames').classList.remove('hidden');document.getElementById('cakeText').textContent='Make a wish, Ammu!';confetti()}
 </script></body></html>'''
 
+
 page = (
     page
     .replace("__PHOTOS__", photo_html)
     .replace("__AUDIO__", audio_html)
+    .replace("__SECRET_LETTER__", secret_letter_html)
 )
 
-components.html(page, height=3400, scrolling=True)
+components.html(page, height=7000, scrolling=True)
