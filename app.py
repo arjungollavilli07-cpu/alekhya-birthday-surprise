@@ -5,6 +5,13 @@ import cloudinary.api
 import streamlit.components.v1 as components
 import base64
 
+cloudinary.config(
+    cloud_name=st.secrets["CLOUDINARY_CLOUD_NAME"],
+    api_key=st.secrets["CLOUDINARY_API_KEY"],
+    api_secret=st.secrets["CLOUDINARY_API_SECRET"],
+    secure=True
+)
+
 st.set_page_config(page_title="For Alekhya • Ammu 💗", page_icon="💗", layout="centered")
 st.markdown('''
 <style>
