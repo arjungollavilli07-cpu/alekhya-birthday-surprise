@@ -1,10 +1,15 @@
+
 import streamlit as st
 import cloudinary
 import cloudinary.uploader
 import cloudinary.api
+import cloudinary.utils
 import streamlit.components.v1 as components
 import base64
+import hashlib
+import hmac
 
+# Cloudinary configuration
 cloudinary.config(
     cloud_name=st.secrets["CLOUDINARY_CLOUD_NAME"],
     api_key=st.secrets["CLOUDINARY_API_KEY"],
@@ -12,7 +17,12 @@ cloudinary.config(
     secure=True
 )
 
-st.set_page_config(page_title="For Alekhya • Ammu 💗", page_icon="💗", layout="centered")
+st.set_page_config(
+    page_title="For Alekhya • Ammu 💗",
+    page_icon="💗",
+    layout="centered"
+)
+
 st.markdown('''
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
@@ -23,26 +33,175 @@ div[data-testid="stFileUploader"]{background:#ffffffb8;border:1px solid #f4bfd2;
 </style>
 ''', unsafe_allow_html=True)
 
-st.markdown("<h2 style='text-align:center'>A little more magic for Ammu 💗</h2><p style='text-align:center'>Add photos or a song below, then enjoy the surprise.</p>", unsafe_allow_html=True)
+
+# --------------------------------------------------
+# PHOTO UPLOAD - PHOTOS ARE SAVED PERMANENTLY
+# --------------------------------------------------
+
+st.markdown(
+    "<h2 style='text-align:center'>A little more magic for Ammu 💗</h2>"
+    "<p style='text-align:center'>Add photos or a song below, then enjoy the surprise.</p>",
+    unsafe_allow_html=True
+)
+
 with st.expander("📸 Add favourite photos", expanded=False):
-    photos = st.file_uploader("Choose up to 8 photos", type=["jpg","jpeg","png","webp"], accept_multiple_files=True)
+    photos = st.file_uploader(
+        "Choose up to 8 photos",
+        type=["jpg", "jpeg", "png", "webp"],
+        accept_multiple_files=True
+    )
+
+    if photos:
+        if len(photos) > 8:
+            st.warning("Only the first 8 photos will be saved.")
+
+        if st.button("💗 Save photos permanently"):
+            try:
+                for f in photos[:8]:
+                    file_bytes = f.getvalue()
+
+                    # Same photo gets the same ID, avoiding duplicates
+                    photo_id = hashlib.sha256(file_bytes).hexdigest()
+
+                    cloudinary.uploader.upload(
+                        file_bytes,
+                        resource_type="image",
+                        type="authenticated",
+                        public_id=f"ammu_gallery/{photo_id}",
+                        overwrite=True
+                    )
+
+                st.success("Your photos have been saved! 💗")
+
+            except Exception as e:
+                st.error("Photo upload failed. Please try again.")
+                st.caption(str(e))
+
 with st.expander("🎵 Add a song (optional)", expanded=False):
-    audio = st.file_uploader("Choose an audio file", type=["mp3","wav","ogg"])
+    audio = st.file_uploader(
+        "Choose an audio file",
+        type=["mp3", "wav", "ogg"]
+    )
+
+
+# --------------------------------------------------
+# GALLERY PASSWORD
+# --------------------------------------------------
+
+if "gallery_unlocked" not in st.session_state:
+    st.session_state["gallery_unlocked"] = False
+
+st.markdown("### 🔐 Open the memory garden")
+
+with st.form("gallery_password_form"):
+    entered_password = st.text_input(
+        "Enter gallery password",
+        type="password"
+    )
+    unlock_clicked = st.form_submit_button("Unlock gallery 💗")
+
+    if unlock_clicked:
+        correct_password = st.secrets["GALLERY_PASSWORD"]
+
+        if hmac.compare_digest(
+            entered_password,
+            str(correct_password)
+        ):
+            st.session_state["gallery_unlocked"] = True
+            st.success("Gallery unlocked! 💗")
+        else:
+            st.session_state["gallery_unlocked"] = False
+            st.error("Incorrect password. Try again.")
+
+if st.session_state["gallery_unlocked"]:
+    if st.button("Lock gallery 🔒"):
+        st.session_state["gallery_unlocked"] = False
+        st.rerun()
+
+
+# --------------------------------------------------
+# LOAD SAVED PHOTOS FROM CLOUDINARY
+# --------------------------------------------------
 
 photo_html = ""
-if photos:
-    for f in photos[:8]:
-        b64 = base64.b64encode(f.getvalue()).decode()
-        photo_html += f'<figure class="polaroid"><img src="data:{f.type or "image/jpeg"};base64,{b64}"><figcaption>One of my favourite moments ♡</figcaption></figure>'
+
+if st.session_state["gallery_unlocked"]:
+    try:
+        result = cloudinary.api.resources(
+            resource_type="image",
+            type="authenticated",
+            prefix="ammu_gallery/",
+            max_results=100
+        )
+
+        saved_photos = result.get("resources", [])
+
+        saved_photos.sort(
+            key=lambda item: item.get("created_at", ""),
+            reverse=True
+        )
+
+        if saved_photos:
+            for photo in saved_photos:
+                signed_url, options = cloudinary.utils.cloudinary_url(
+                    photo["public_id"],
+                    resource_type="image",
+                    type="authenticated",
+                    sign_url=True,
+                    secure=True
+                )
+
+                photo_html += (
+                    '<figure class="polaroid">'
+                    f'<img src="{signed_url}">'
+                    '<figcaption>One of my favourite moments ♡</figcaption>'
+                    '</figure>'
+                )
+        else:
+            photo_html = (
+                '<div class="empty">'
+                '📷 No photos saved yet. Add photos above!'
+                '</div>'
+            )
+
+    except Exception as e:
+        photo_html = (
+            '<div class="empty">'
+            'Unable to load photos right now. Please refresh and try again.'
+            '</div>'
+        )
+        st.error("Could not load the Cloudinary gallery.")
+        st.caption(str(e))
+
 else:
-    photo_html = '<div class="empty">📷 Upload photos above to fill this little memory garden.</div>'
+    photo_html = (
+        '<div class="empty">'
+        '🔒 This little memory garden is password protected. '
+        'Unlock it above to see the memories. 💗'
+        '</div>'
+    )
+
+
+# --------------------------------------------------
+# AUDIO
+# --------------------------------------------------
 
 audio_html = ""
+
 if audio:
     b64 = base64.b64encode(audio.getvalue()).decode()
-    audio_html = f'<audio controls src="data:{audio.type or "audio/mpeg"};base64,{b64}"></audio>'
+    audio_html = (
+        f'<audio controls src="data:{audio.type or "audio/mpeg"};base64,{b64}"></audio>'
+    )
 else:
-    audio_html = '<p class="note">Add your chosen song using the audio uploader above.</p>'
+    audio_html = (
+        '<p class="note">Add your chosen song using the audio uploader above.</p>'
+    )
+
+
+# --------------------------------------------------
+# ORIGINAL BIRTHDAY WEBSITE DESIGN
+# --------------------------------------------------
 
 page = r'''<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -70,5 +229,11 @@ function openLetter(){document.getElementById('env').classList.add('open');docum
 function blow(){document.getElementById('flames').classList.add('hidden');document.getElementById('cakeText').textContent='Wish sent into the universe! Happy Birthday, Ammu! 💗';confetti()}
 function party(){document.getElementById('flames').classList.remove('hidden');document.getElementById('cakeText').textContent='Make a wish, Ammu!';confetti()}
 </script></body></html>'''
-page = page.replace("__PHOTOS__", photo_html).replace("__AUDIO__", audio_html or '<p class="note">Add your song using the audio uploader above.</p>')
+
+page = (
+    page
+    .replace("__PHOTOS__", photo_html)
+    .replace("__AUDIO__", audio_html)
+)
+
 components.html(page, height=3400, scrolling=True)
