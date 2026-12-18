@@ -141,10 +141,7 @@ if st.session_state["gallery_unlocked"]:
         )
 
         if saved_photos:
-            st.markdown("### 🗑️ Manage your saved photos")
-
-            for index, photo in enumerate(saved_photos, start=1):
-
+            for photo in saved_photos:
                 signed_url, options = cloudinary.utils.cloudinary_url(
                     photo["public_id"],
                     resource_type="image",
@@ -160,31 +157,29 @@ if st.session_state["gallery_unlocked"]:
                     '</figure>'
                 )
 
-                st.image(signed_url, width=150)
-
-                if st.button(
-                    f"Delete photo {index} 🗑️",
-                    key=f"delete_{index}"
-                ):
-                    delete_result = cloudinary.uploader.destroy(
-                        photo["public_id"],
-                        resource_type="image",
-                        type="authenticated",
-                        invalidate=True
-                    )
-
-                    if delete_result.get("result") == "ok":
-                        st.success("Photo deleted successfully! 💗")
-                        st.rerun()
-                    else:
-                        st.error("Unable to delete this photo.")
-
         else:
             photo_html = (
                 '<div class="empty">'
                 '📷 No photos saved yet. Add photos above!'
                 '</div>'
             )
+
+    except Exception as e:
+        photo_html = (
+            '<div class="empty">'
+            'Unable to load photos right now. Please refresh and try again.'
+            '</div>'
+        )
+        st.error("Could not load the Cloudinary gallery.")
+        st.caption(str(e))
+
+else:
+    photo_html = (
+        '<div class="empty">'
+        '🔒 This little memory garden is password protected. '
+        'Unlock it above to see the memories. 💗'
+        '</div>'
+    )
 
     except Exception as e:
         photo_html = (
