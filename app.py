@@ -139,11 +139,9 @@ if st.session_state["gallery_unlocked"]:
         saved_photos.sort(
             key=lambda item: item.get("created_at", ""),
             reverse=True
-        )
-
-             if saved_photos:
-                for index, photo in enumerate(saved_photos, start=1):
-                signed_url, options = cloudinary.utils.cloudinary_url(
+         if saved_photos:
+             for index, photo in enumerate(saved_photos, start=1):
+                  signed_url, options = cloudinary.utils.cloudinary_url(
                     photo["public_id"],
                     resource_type="image",
                     type="authenticated",
@@ -180,6 +178,9 @@ if st.session_state["gallery_unlocked"]:
                 '📷 No photos saved yet. Add photos above!'
                 '</div>'
             )
+            
+
+             
 
     except Exception as e:
         photo_html = (
