@@ -1,5 +1,7 @@
-
 import streamlit as st
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
 import streamlit.components.v1 as components
 import base64
 
